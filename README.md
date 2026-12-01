@@ -48,6 +48,28 @@ Uma viagem pode terminar no dia seguinte. O sistema impede outra viagem para o m
 
 HTML, CSS e JavaScript no frontend, com manipulação do DOM e requisições Fetch. Backend com Node.js e Express, banco relacional MySQL e autenticação JWT. O banco pode ser administrado pelo MySQL Workbench.
 
+## Banco de dados
+
+Para criar o banco em uma instalação nova, execute [sql/banco.sql](sql/banco.sql) no MySQL Workbench e siga [as instruções do banco](sql/README.md). O script cria o schema, tabelas, relacionamentos e dados iniciais fictícios. Não execute novamente em um banco já configurado.
+
+## Instalação e execução
+
+Requer Node.js 22.9 ou superior e MySQL Server 8.0.16 ou superior. Configure as variáveis em `backend/.env` com base em `backend/.env.example`, instale as dependências na raiz com `npm install`, crie o primeiro administrador com `npm run criar-admin` e inicie com `npm run dev`. Acesse http://localhost:3000. Nunca envie o `.env` ao GitHub.
+
+## Rotas principais
+
+- `POST /api/auth/cadastro` e `POST /api/auth/login`: cadastro pendente de condutor e entrada.
+- `GET /api/ocorrencias` e `POST /api/ocorrencias`: consultar histórico e iniciar viagem conforme o perfil.
+- `PUT /api/ocorrencias/:id/chegada` e `POST /api/ocorrencias/:id/assinatura`: registrar chegada e concluir com assinatura.
+- `/api/veiculos` e `/api/setores`: cadastros administrativos.
+- `/api/usuarios`: gestão de usuários; `/api/dashboard`: indicadores.
+- `/api/ocorrencias/:id/pdf`, `/api/ocorrencias/:id/impressao` e `/api/ocorrencias/exportar-excel`: documentos e exportação conforme as permissões.
+- `/api/ocorrencias/:id/correcoes`: proposta e consulta do histórico de correções; o condutor original confirma a proposta assinada.
+
+## Testes
+
+Na raiz, `npm test` executa testes unitários; `npm run test:integracao` executa integração com MySQL temporário; `npm run test:interface` inclui a interface no Chrome. Os testes de integração não usam o banco configurado em `.env`.
+
 ## Estrutura do projeto
 
 ```text

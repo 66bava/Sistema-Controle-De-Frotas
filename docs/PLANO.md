@@ -46,6 +46,10 @@ Aceite: fluxo persiste no MySQL após reiniciar o servidor. Driver acessa apenas
 - Revisão de responsividade, acessibilidade, mensagens e prevenção de duplicidade.
 - README final com instalação, SQL, rotas e testes; roteiro de apresentação.
 
+### Situação da entrega 4
+
+Funcionalidades do MVP, documentação final e script SQL estão concluídos. O README contém descrição, tecnologias, estrutura, banco, instalação, execução, rotas principais e testes. A preparação restante é operacional: conferir o repositório no GitHub, preparar contas e dados fictícios, ensaiar a demonstração e enviar conforme o prazo e formato informados pelo professor.
+
 ## Regras e pontos para alinhamento
 
 Distância sempre calculada pelo backend. Km final deve ser maior ou igual ao inicial. Chegada deve ser posterior ou igual à saída. Ocorrência concluída exige assinatura vinculada ao usuário e instante. A assinatura é um recurso de protótipo.
@@ -166,3 +170,10 @@ Não implementar GPS, mapas, combustível, manutenção, IA ou funcionalidades f
 - Nenhuma alteração no schema ou no banco local de desenvolvimento. SQL completo original permanece suficiente.
 - Limite do fluxo de correções: propostas assinadas aguardam confirmação e não oferecem cancelamento ou rejeição no MVP.
 - Funcionalidades previstas para o MVP implementadas. Demonstração pessoal e publicação/entrega acadêmica ficam a cargo do estudante.
+
+## Preparação da entrega 4 — 18/11/2026
+
+- README final revisado para reunir descrição, tecnologias, estrutura, criação do banco, instalação, execução, rotas principais e testes.
+- Guia técnico ajustado para registrar as funcionalidades concluídas e indicar rotas centrais de usuários, dashboard e correções.
+- Roteiro de demonstração cobre CRUD integrado, perfis, regras, documentos e correções.
+- Antes de apresentar, ensaiar o roteiro com contas de demonstração e dados fictícios no ambiente local. O projeto não exige hospedagem pública no PDF.

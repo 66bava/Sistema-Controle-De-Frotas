@@ -14,7 +14,7 @@ Conforme o PDF: Node.js, Express, MySQL, JWT e frontend HTML/CSS/JavaScript com 
 
 ## Estado atual
 
-Implementados: schema MySQL, cadastro de condutor pendente, login, JWT em cookie HttpOnly, sessão, logout, autorização por perfil, listagem e aprovação administrativa com auditoria e comando local de primeiro administrador. Frontend integrado com Fetch: login, cadastro, confirmação, aprovação e cadastros administrativos. A senha usa scrypt com salt individual, nunca texto puro.
+O MVP está implementado: schema MySQL, cadastro de condutor pendente, login, JWT em cookie HttpOnly, sessão, logout, autorização por perfil, listagem e aprovação administrativa com auditoria e comando local de primeiro administrador. O frontend usa Fetch no login, cadastro, confirmação, aprovação e gestão do sistema. A senha usa scrypt com salt individual, nunca texto puro.
 
 Novo visual escolhido pelo usuário: tema escuro grafite, contraste forte e detalhes verdes, substituindo a referência Localiza anterior. Variáveis em frontend/variables.css; fonte de sistema, sem dependência externa.
 
@@ -92,32 +92,40 @@ Abrir http://localhost:3000. Para executar sem watch: npm.cmd start. Em produç�
 7. Na conta admin, abrir Veículos e Setores pelo menu lateral. Cadastrar, editar e conferir filtros e status.
 8. Arquivar um veículo de teste: ele sai da lista, mas seu registro e histórico permanecem no banco. Placa e número interno continuam reservados. Para suspensão temporária, usar Desativar.
 
-## Rotas implementadas
+## Rotas principais da API
 
-| Método             | Rota                            | Acesso                                                       |
-| ------------------ | ------------------------------- | ------------------------------------------------------------ |
-| GET                | /api/saude                      | Público; saúde do servidor, não verifica MySQL               |
-| POST               | /api/auth/cadastro              | Público, limitado; cria condutor pendente                    |
-| POST               | /api/auth/login                 | Público, limitado; emite cookie JWT                          |
-| GET                | /api/auth/sessao                | Usuário ativo autenticado                                    |
-| POST               | /api/auth/logout                | Limpa o cookie                                               |
-| GET                | /api/usuarios/pendentes         | Admin ativo                                                  |
-| POST               | /api/usuarios/:id/aprovar       | Admin ativo, transação com auditoria                         |
-| GET / POST         | /api/veiculos                   | Admin: listar e cadastrar                                    |
-| GET / PUT / DELETE | /api/veiculos/:id               | Admin: consultar, editar e arquivar                          |
-| GET / POST         | /api/setores                    | Admin: listar e cadastrar                                    |
-| GET / PUT          | /api/setores/:id                | Admin: consultar e editar                                    |
-| GET                | /api/ocorrencias/opcoes         | Driver: veículos/setores ativos e disponibilidade            |
-| POST               | /api/ocorrencias                | Driver: iniciar a própria viagem                             |
-| GET                | /api/ocorrencias                | Histórico com filtros, total e paginação, respeitando perfil |
-| GET                | /api/ocorrencias/filtros        | Opções históricas permitidas ao usuário, incluindo inativos  |
-| GET                | /api/ocorrencias/exportar-excel | Admin ativo: todos os resultados filtrados em XLSX           |
-| GET                | /api/ocorrencias/:id            | Driver: somente própria; admin/viewer: todas                 |
-| PUT                | /api/ocorrencias/:id/chegada    | Driver: salvar chegada/km da própria viagem                  |
-| POST               | /api/ocorrencias/:id/assinatura | Driver: assinar revisão conferida e concluir                 |
-| GET                | /api/ocorrencias/:id/assinatura | PNG protegido pelas mesmas permissões de leitura             |
-| GET                | /api/ocorrencias/:id/pdf        | PDF A4 para download; mesmas permissões de leitura           |
-| GET                | /api/ocorrencias/:id/impressao  | Documento HTML A4 protegido para impressão                   |
+| Método             | Rota                                                 | Acesso                                                       |
+| ------------------ | ---------------------------------------------------- | ------------------------------------------------------------ |
+| GET                | /api/saude                                           | Público; saúde do servidor, não verifica MySQL               |
+| POST               | /api/auth/cadastro                                   | Público, limitado; cria condutor pendente                    |
+| POST               | /api/auth/login                                      | Público, limitado; emite cookie JWT                          |
+| GET                | /api/auth/sessao                                     | Usuário ativo autenticado                                    |
+| POST               | /api/auth/logout                                     | Limpa o cookie                                               |
+| GET                | /api/usuarios/pendentes                              | Admin ativo                                                  |
+| POST               | /api/usuarios/:id/aprovar                            | Admin ativo, transação com auditoria                         |
+| GET / POST         | /api/veiculos                                        | Admin: listar e cadastrar                                    |
+| GET / PUT / DELETE | /api/veiculos/:id                                    | Admin: consultar, editar e arquivar                          |
+| GET / POST         | /api/setores                                         | Admin: listar e cadastrar                                    |
+| GET / PUT          | /api/setores/:id                                     | Admin: consultar e editar                                    |
+| GET / POST         | /api/usuarios                                        | Admin: listar e cadastrar usuários                           |
+| PUT                | /api/usuarios/:id/acesso                             | Admin: alterar perfil e situação                             |
+| GET                | /api/dashboard                                       | Usuário ativo: indicadores conforme o perfil                 |
+| GET                | /api/ocorrencias/opcoes                              | Driver: veículos/setores ativos e disponibilidade            |
+| POST               | /api/ocorrencias                                     | Driver: iniciar a própria viagem                             |
+| GET                | /api/ocorrencias                                     | Histórico com filtros, total e paginação, respeitando perfil |
+| GET                | /api/ocorrencias/filtros                             | Opções históricas permitidas ao usuário, incluindo inativos  |
+| GET                | /api/ocorrencias/exportar-excel                      | Admin ativo: todos os resultados filtrados em XLSX           |
+| GET                | /api/ocorrencias/:id                                 | Driver: somente própria; admin/viewer: todas                 |
+| PUT                | /api/ocorrencias/:id/chegada                         | Driver: salvar chegada/km da própria viagem                  |
+| POST               | /api/ocorrencias/:id/assinatura                      | Driver: assinar revisão conferida e concluir                 |
+| GET                | /api/ocorrencias/:id/assinatura                      | PNG protegido pelas mesmas permissões de leitura             |
+| GET                | /api/ocorrencias/:id/pdf                             | PDF A4 para download; mesmas permissões de leitura           |
+| GET                | /api/ocorrencias/:id/impressao                       | Documento HTML A4 protegido para impressão                   |
+| GET                | /api/ocorrencias/correcoes-pendentes                 | Fila de correções autorizada por perfil                      |
+| POST               | /api/ocorrencias/:id/correcoes                       | Admin: propor correção assinada                              |
+| POST               | /api/ocorrencias/:id/correcoes/:correcaoId/confirmar | Condutor original: confirmar e assinar                       |
+
+Rotas complementares de usuários, documentos e correções estão detalhadas nas seções correspondentes deste guia.
 
 POST exige application/json. Requisições com Origin diferente do configurado são rejeitadas. Sessão é enviada automaticamente via cookie; as permissões não dependem dos botões visíveis.
 
@@ -144,7 +152,7 @@ Viagens podem terminar no dia seguinte. Veículo e condutor só podem ter uma oc
 
 ## Entregas e GitHub
 
-Manter o mesmo repositório nas quatro entregas, commits coerentes e README atualizado. Não enviar node_modules, .env, senhas, tokens ou resultados locais de testes. Para avaliação, os arquivos precisam ser enviados ao GitHub no prazo.
+Manter o mesmo repositório nas quatro entregas, commits coerentes e README atualizado. Não enviar node_modules, .env, senhas, tokens ou resultados locais de testes. Para avaliação, os arquivos precisam estar no GitHub dentro do prazo definido pelo professor.
 
 ## Validação dos cadastros em 29/10/2026
 
